@@ -1,0 +1,31 @@
+
+order_amount = float(input("Enter the order amount (₹): "))
+membership_status = input("Are you a member? (yes/no): ").strip().lower()
+
+# Validate the amount and membership input.
+if order_amount < 0 or order_amount > 100000:
+    print("Invalid order: Amount must be between ₹0 and ₹1,00,000.")
+elif membership_status != "yes" and membership_status != "no":
+    print('Invalid membership status: Please enter "yes" or "no".')
+else:
+    discount_percentage = 0
+
+    # Orders of ₹5,000 or more receive a 15% discount.
+    if order_amount >= 5000:
+        discount_percentage = 15
+    # Members receive 10% off for orders from ₹2,000 to below ₹5,000.
+    elif membership_status == "yes" and order_amount >= 2000:
+        discount_percentage = 10
+
+    discount_amount = order_amount * discount_percentage / 100
+    final_amount = order_amount - discount_amount
+
+    print(f"Original amount: ₹{order_amount:.2f}")
+    print(f"Discount percentage: {discount_percentage}%")
+    print(f"Discount amount: ₹{discount_amount:.2f}")
+    print(f"Final payable amount: ₹{final_amount:.2f}")
+
+    if discount_percentage > 0:
+        print("Eligibility status: Eligible for discount.")
+    else:
+        print("Eligibility status: Not eligible for discount.")

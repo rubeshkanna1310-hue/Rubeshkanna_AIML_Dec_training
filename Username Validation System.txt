@@ -1,0 +1,13 @@
+username = input("Enter your username: ")
+
+# Remove extra spaces from the beginning and end for validation.
+clean_username = username.strip()
+
+if clean_username == "":
+    print("Invalid username: The username cannot contain only spaces.")
+elif len(clean_username) < 5:
+    print("Invalid username: The username must contain at least 5 characters.")
+elif clean_username.lower() == "admin":
+    print('Invalid username: "admin" is not allowed.')
+else:
+    print("Valid username.")
